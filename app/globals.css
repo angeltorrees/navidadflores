@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-red-50 via-green-50 to-amber-50 min-h-screen;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(22, 163, 74, 0.1) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .snowflake {
+    position: absolute;
+    color: white;
+    font-size: 1em;
+    font-family: Arial;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+    }
+  }
+
+  .card-navidad {
+    @apply bg-white rounded-lg shadow-lg p-6 border-2 border-red-200;
+    background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-navidad::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #DC2626 0%, #16A34A 50%, #DC2626 100%);
+  }
+
+  .btn-navidad {
+    @apply px-6 py-3 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-105 active:scale-95;
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+  }
+
+  .btn-navidad:hover {
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+  }
+
+  .btn-navidad-verde {
+    @apply px-6 py-3 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-105 active:scale-95;
+    background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+  }
+
+  .btn-navidad-verde:hover {
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+  }
+}
+
